@@ -18,12 +18,5 @@ jobs:
       - name: Descargar código
         uses: actions/checkout@v4
 
-      - name: Configurar Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
       - name: Construir imagen
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          file: ./Dockerfile
-          push: false
+        run: docker build -t galorecalde4256/curso-kubernetes:${{ github.run_id }} .
