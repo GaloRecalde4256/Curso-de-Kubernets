@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: curso-kubernetes-pod-prueba
+  namespace: vm-alumno-25
+  labels:
+    app: curso-kubernetes-pod-prueba
+spec:
+  containers:
+    - name: curso-kubernetes
+      image: galorecalde4256/curso-kubernetes:47019391303
+      ports:
+        - containerPort: 8000

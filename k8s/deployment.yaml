@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: curso-kubernetes
+  namespace: vm-alumno-25
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: curso-kubernetes
+  template:
+    metadata:
+      labels:
+        app: curso-kubernetes
+    spec:
+      containers:
+        - name: curso-kubernetes
+          image: galorecalde4256/curso-kubernetes:47984584160
+          envFrom:
+            - configMapRef:
+                name: curso-kubernetes-config
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "1000m"
+              memory: "2Gi"
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
