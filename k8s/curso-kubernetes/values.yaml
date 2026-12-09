@@ -1,0 +1,24 @@
+image:
+  repository: galorecalde4256/curso-kubernetes
+  tag: "48194121791"
+
+service:
+  port: 8000
+
+config:
+  APP_NAME: mi-aplicacion-python
+  APP_ENV: development
+
+resources:
+  requests:
+    cpu: "500m"
+    memory: "1Gi"
+  limits:
+    cpu: "1000m"
+    memory: "2Gi"
+
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 5
+  cpuUtilization: 80
+  memoryUtilization: 80
