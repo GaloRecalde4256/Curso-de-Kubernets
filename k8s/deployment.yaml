@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: curso-kubernetes
-          image: galorecalde4256/curso-kubernetes:47984584160
+          image: galorecalde4256/curso-kubernetes:48194121791
           envFrom:
             - configMapRef:
                 name: curso-kubernetes-config
