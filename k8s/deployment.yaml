@@ -4,7 +4,7 @@ metadata:
   name: curso-kubernetes
   namespace: vm-alumno-25
 spec:
-  replicas: 1
+  replicas: 5
   selector:
     matchLabels:
       app: curso-kubernetes
