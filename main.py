@@ -15,7 +15,7 @@ def hola():
 
 @app.get("/health/live")
 def health_live():
-    return "OK"
+    return "hola mundo"
 
 
 if __name__ == "__main__":
