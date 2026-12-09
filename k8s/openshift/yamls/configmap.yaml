@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: curso-kubernetes-config
+  namespace: grecalde-dev
+data:
+  APP_NAME: mi-aplicacion-python
+  APP_ENV: development

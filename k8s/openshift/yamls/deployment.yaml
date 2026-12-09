@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: curso-kubernetes
+  namespace: grecalde-dev
+spec:
+  selector:
+    matchLabels:
+      app: curso-kubernetes
+  template:
+    metadata:
+      labels:
+        app: curso-kubernetes
+    spec:
+      containers:
+        - name: curso-kubernetes
+          image: galorecalde4256/curso-kubernetes:48194121791
+          envFrom:
+            - configMapRef:
+                name: curso-kubernetes-config
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "1000m"
+              memory: "2Gi"
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
