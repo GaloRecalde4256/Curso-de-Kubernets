@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: build-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build and Push
@@ -29,3 +33,32 @@ jobs:
 
       - name: Publicar imagen
         run: docker push galorecalde4256/curso-kubernetes:${{ github.run_id }}
+
+  deploy-openshift:
+    name: Deploy to OpenShift
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, openshift-cd]
+    timeout-minutes: 10
+    steps:
+      - name: Actualizar Deployment y comprobar rollout
+        shell: bash
+        run: |
+          set -euo pipefail
+          export KUBECONFIG="$HOME/.kube/openshift-cd-config"
+          test -f "$KUBECONFIG"
+          test -s "$HOME/.kube/openshift-cd-server"
+          expected_server=$(cat "$HOME/.kube/openshift-cd-server")
+          actual_server=$(oc whoami --show-server)
+          if [ "$actual_server" != "$expected_server" ]; then
+            echo "El servidor de OpenShift no coincide con el configurado para CD." >&2
+            exit 1
+          fi
+          if [ "$(oc whoami)" != "system:serviceaccount:grecalde-dev:github-actions-cd" ]; then
+            echo "La cuenta de OpenShift no es la cuenta de servicio de CD." >&2
+            exit 1
+          fi
+          oc set image deployment/curso-kubernetes \
+            curso-kubernetes=galorecalde4256/curso-kubernetes:${{ github.run_id }} \
+            -n grecalde-dev
+          oc rollout status deployment/curso-kubernetes -n grecalde-dev --timeout=180s
